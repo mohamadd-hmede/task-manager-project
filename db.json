@@ -19,22 +19,21 @@
       "priority": "medium",
       "dueDate": "2026-08-03",
       "completed": false,
-      "id": "LptuGEc0izU"
+      "id": "3"
     },
     {
       "title": "Complete TypeScript tutorial",
       "priority": "high",
       "dueDate": "2026-08-06",
       "completed": false,
-      "id": "KaHEatSuDQY"
+      "id": "4"
     },
     {
       "title": "Review Git workflow",
       "priority": "medium",
       "dueDate": "2026-08-04",
       "completed": true,
-      "id": "qrzcR6iTWPM"
+      "id": "5"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

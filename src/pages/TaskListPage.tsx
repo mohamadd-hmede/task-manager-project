@@ -87,8 +87,11 @@ export default function TaskListPage() {
   }
 
   // ── Handlers — call RTK mutations instead of dispatch ─────────
+  // AFTER
   function handleAdd(title: string, priority: Priority, dueDate: string) {
-    addTask({ title, priority, dueDate, completed: false });
+    const nextId =
+      tasks.length > 0 ? Math.max(...tasks.map((t) => t.id)) + 1 : 1;
+    addTask({ id: nextId, title, priority, dueDate, completed: false });
   }
 
   function handleToggle(id: number) {
