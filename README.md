@@ -1,54 +1,75 @@
-# Task Manager – Accessibility Pass
+# Task Manager – RTK Query & Routing
 
 ## Overview
 
-Run an accessibility pass on the Task Manager app: semantic HTML, labels, keyboard navigation, and colour contrast — then fix all issues found.
-
-## What Changed
-
-### Semantic HTML
-
-- Replaced `<div>` wrappers with proper landmarks: `<header>`, `<main>`, `<nav>`, `<ul>`, `<li>`
-- Wrapped the Add Task form in a `<section>` with `aria-labelledby`
-
-### Labels & ARIA
-
-- Added `aria-label` to the progress bar, each checkbox (includes task title), Edit button, and Delete button
-- Added `aria-labelledby` to Radix Select triggers (Priority, Sort) since `htmlFor` doesn't work on non-native inputs
-- Added `aria-label` to all unlabelled inputs in the edit state (title, priority, date)
-- Added `aria-pressed` to filter buttons to announce the active filter to screen readers
-- Added `aria-hidden="true"` to all decorative SVG icons
-
-### Keyboard Navigation
-
-- All interactive elements reachable and operable via keyboard alone
-- Pressing **Escape** while editing a task cancels the edit
-- Added `focus-visible` ring styles to buttons that were missing a visible focus indicator
-
-### Colour Contrast
-
-- Replaced `text-slate-400` with `text-slate-500` / `text-slate-600` on small text to meet WCAG AA (4.5:1 ratio)
-- Added `text-slate-900` to inputs and select triggers so typed and selected values are clearly readable
-
-## Screenshot
-
-![Task Manager Home Page](./screenshots/home.png)
+Week 3 Project: the Task Manager app wired to a real local API using RTK Query.
+Adds multi-page routing, server state management, caching, and loading/error handling
+on top of the accessible UI built in Exercise 3.
 
 ## Skills Practised
 
-Accessibility (a11y)
+- RTK Query (`createApi`, `fetchBaseQuery`, queries, mutations)
+- Redux store setup (`configureStore`, `Provider`)
+- Auto-generated hooks (`useGetTasksQuery`, `useAddTaskMutation`, etc.)
+- Cache invalidation (`providesTags` / `invalidatesTags`)
+- Loading and error states (`isLoading`, `isError`)
+- Client-side routing (React Router v6 — `Routes`, `Route`, `Link`, `useParams`)
 
-## Deliverable
+## What Changed From Exercise 3
 
-Accessible UI
+| Before (Exercise 3)           | After (Project)                                  |
+| ----------------------------- | ------------------------------------------------ |
+| State in Context + useReducer | Server state managed by RTK Query                |
+| Hardcoded starter tasks       | Tasks fetched from a real local API              |
+| Single page                   | Two pages: list (`/`) and detail (`/tasks/:id`)  |
+| No loading/error UI           | Loading spinner and error message on fetch       |
+| Mutations updated local state | Mutations send HTTP requests (POST/PATCH/DELETE) |
+
+## Stack
+
+- **Frontend:** React 19, TypeScript, Vite
+- **State / API:** Redux Toolkit, RTK Query
+- **Routing:** React Router v6
+- **Styling:** Tailwind CSS v4, Radix UI
+- **Fake API:** json-server (watches `db.json` on port 3001)
+
+## Pages
+
+| Path         | Page        | Description                                       |
+| ------------ | ----------- | ------------------------------------------------- |
+| `/`          | Task List   | Shows all tasks, add/edit/delete, filter and sort |
+| `/tasks/:id` | Task Detail | Shows a single task's full details                |
 
 ## Getting Started
 
+Install dependencies:
+
 ```bash
 npm install
+
+Run both servers in separate terminals:
+# Terminal 1 — React app
 npm run dev
+# Terminal 2 — json-server API (port 3001)
+npm run server
+
+json-server exposes a full REST API from db.json:
+Method	Endpoint	Description
+GET	/tasks	Fetch all tasks
+GET	/tasks/:id	Fetch one task
+POST	/tasks	Add a new task
+PATCH	/tasks/:id	Edit a task
+DELETE	/tasks/:id	Delete a task
+Project Structure
+src/
+├── store/
+│   ├── store.ts          # Redux store configuration
+│   └── tasksApi.ts       # RTK Query API slice
+├── pages/
+│   ├── TaskListPage.tsx  # Route: /
+│   └── TaskDetailPage.tsx # Route: /tasks/:id
+├── components/           # Reusable UI components
+├── types/                # TypeScript types
+└── App.tsx               # Router (Routes + Route)
+db.json                   # json-server data file
 ```
-
-## Github Repository
-
-https://github.com/mohamadd-hmede/task-manager-accessible.git
