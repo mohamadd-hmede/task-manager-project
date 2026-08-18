@@ -1,10 +1,10 @@
-# Task Manager – RTK Query & Routing
+# Task Manager (V5) – RTK Query & Routing
 
 ## Overview
 
-Week 3 Project: the Task Manager app wired to a real local API using RTK Query.
+the Task Manager app wired to a real local API using RTK Query.
 Adds multi-page routing, server state management, caching, and loading/error handling
-on top of the accessible UI built in Exercise 3.
+on top of the accessible UI built in V4.
 
 ## Skills Practised
 
@@ -73,3 +73,10 @@ src/
 └── App.tsx               # Router (Routes + Route)
 db.json                   # json-server data file
 ```
+
+---
+
+## 📄 License
+
+This was developed for educational and internship purposes.
+
