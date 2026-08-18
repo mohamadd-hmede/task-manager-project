@@ -15,9 +15,9 @@ on top of the accessible UI built in V4.
 - Loading and error states (`isLoading`, `isError`)
 - Client-side routing (React Router v6 — `Routes`, `Route`, `Link`, `useParams`)
 
-## What Changed From Exercise 3
+## What Changed From V4
 
-| Before (Exercise 3)           | After (Project)                                  |
+| Before (V4)           | After (V5)                                  |
 | ----------------------------- | ------------------------------------------------ |
 | State in Context + useReducer | Server state managed by RTK Query                |
 | Hardcoded starter tasks       | Tasks fetched from a real local API              |
